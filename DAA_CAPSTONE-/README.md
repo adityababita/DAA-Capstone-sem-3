@@ -2,8 +2,8 @@
 **Course:** Design & Analysis of Algorithms (ETCCDA302)  
 **Programme:** B.Tech CSE & Specializations  
 **Institution:** K.R. Mangalam University 
-**Student Name:** Vansh Viraj Bisht
-**Roll No.:** 2501010183
+**Student Name:** Aditya Agrawal
+**Roll No.:** 2501410078
 **Submission Mode:** GitHub / Zosima  
 
 ---
@@ -253,16 +253,3 @@ Vertices (V)   Runtime (s)
 
 ---
 
-## 10. Viva / Demonstration Defense Guide
-
-### Q1: Why can't we use a Greedy approach for parcel box packing?
-> **Answer:** The Greedy method (sorting by value-to-weight ratio) only yields optimal solutions for the **Fractional Knapsack** problem where items can be cut. For indivisible 0/1 parcels, taking the highest ratio item can leave unused weight capacity that prevents taking a combination of items with higher overall value. Dynamic Programming evaluates all sub-capacities, guaranteeing global optimality.
-
-### Q2: Why choose Dijkstra over Bellman-Ford or Floyd-Warshall?
-> **Answer:** Road distances between real physical locations are strictly non-negative ($w \ge 0$). Dijkstra runs in $O((V + E) \log V)$ using a min-heap, whereas Bellman-Ford takes $O(V \cdot E)$ (needed only when negative edges exist), and Floyd-Warshall takes $O(V^3)$ (prohibitive for large city maps).
-
-### Q3: How does the system handle an unseen dataset during evaluation?
-> **Answer:** The system is fully decoupled from static data. By passing any new JSON file path into `CourierPlanner("new_parcels.json", "new_graph.json")`, the parsing, graph adjacency construction, sorting, DP table generation, and routing compute dynamically on the fly.
-
-### Q4: Trace how Dijkstra found `Depot -> C1 = 3.5` instead of `4.0`.
-> **Answer:** The city graph has a direct edge `Depot -> C1` of length `4.0`. However, the path `Depot -> C2` is `2.0`, and the edge `C2 -> C1` is `1.5`. When relaxing the outgoing edges of `C2`, $\text{dist}[\text{Depot} \rightarrow \text{C2}] + \text{weight}(\text{C2}, \text{C1}) = 2.0 + 1.5 = 3.5 < 4.0$. Dijkstra updates the distance of `C1` to `3.5` and sets the predecessor of `C1` to `C2`.
